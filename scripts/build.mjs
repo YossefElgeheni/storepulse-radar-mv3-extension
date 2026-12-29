@@ -51,7 +51,23 @@ const firefoxManifest = {
 fs.writeFileSync(path.join(FIREFOX_DIR, 'manifest.json'), JSON.stringify(firefoxManifest, null, 2));
 
 function zipDir(sourceDir, outZip) {
-    const ps = `$ProgressPreference='SilentlyContinue'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory('${sourceDir.replace(/'/g, "''")}', '${outZip.replace(/'/g, "''")}')`;
+    const safeSrc = sourceDir.replace(/'/g, "''");
+    const safeDst = outZip.replace(/'/g, "''");
+    const ps = [
+        "$ProgressPreference='SilentlyContinue'",
+        'Add-Type -AssemblyName System.IO.Compression',
+        'Add-Type -AssemblyName System.IO.Compression.FileSystem',
+        `$src='${safeSrc}'.TrimEnd('\\')`,
+        `$dst='${safeDst}'`,
+        'if (Test-Path $dst) { Remove-Item $dst -Force }',
+        '$zip=[System.IO.Compression.ZipFile]::Open($dst, [System.IO.Compression.ZipArchiveMode]::Create)',
+        'try {',
+        '  Get-ChildItem -Path $src -Recurse -File | Sort-Object FullName | ForEach-Object {',
+        '    $rel = $_.FullName.Substring($src.Length + 1).Replace("\\", "/")',
+        '    [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $rel, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null',
+        '  }',
+        '} finally { $zip.Dispose() }',
+    ].join('; ');
     execFileSync('powershell.exe', ['-NoProfile', '-Command', ps], { stdio: 'inherit' });
 }
 
