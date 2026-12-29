@@ -1,0 +1,11 @@
+{
+  "name": "storepulse-radar-mv3-extension",
+  "version": "1.0.0",
+  "description": "Privacy-first Manifest V3 browser extension for auditing Salla, Zid, EasyOrders, Shopify & WooCommerce storefronts.",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/generate_assets.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node test/test_extension.mjs"
+  }
+}

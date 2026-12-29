@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "StorePulse Radar — Tech, BNPL & Conversion Auditor",
+  "short_name": "StorePulse Radar",
+  "version": "1.0.0",
+  "description": "1-click local audit for Salla, Zid, EasyOrders, Shopify & WooCommerce. Detects payment/BNPL gateways, pixels, product schema & revenue leaks.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "StorePulse Radar — Audit this store",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ]
+}

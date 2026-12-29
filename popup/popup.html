@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StorePulse Radar</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="StorePulse Radar" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">StorePulse Radar</h1>
+          <p class="brand-sub" id="domainLabel">Scanning active store...</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="badge-plan" id="planBadge">FREE</span>
+        <button id="rescanBtn" class="icon-btn" title="Rescan current tab">↻</button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="score-ring" id="scoreRing">
+        <span class="score-value" id="scoreValue">--</span>
+        <span class="score-label" id="scoreGrade">SCORE</span>
+      </div>
+      <div class="hero-meta">
+        <div class="platform-row">
+          <span class="platform-label">Platform</span>
+          <span class="platform-pill" id="platformValue">—</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-num" id="paymentCount">0</span>
+            <span class="stat-lbl">Payments</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="pixelCount">0</span>
+            <span class="stat-lbl">Pixels</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="leakCount">0</span>
+            <span class="stat-lbl">Leaks</span>
+          </div>
+        </div>
+        <button id="saveLeadBtn" class="primary-btn">+ Save Store Lead</button>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="audit">Audit</button>
+      <button class="tab" data-tab="leaks">Leaks & Brief</button>
+      <button class="tab" data-tab="leads">Leads & Pro</button>
+    </nav>
+
+    <main class="content">
+      <section class="panel active" id="panel-audit">
+        <div class="card">
+          <h2 class="card-title">Payment &amp; BNPL Gateways</h2>
+          <div class="chips" id="paymentsList"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Marketing Pixels &amp; Analytics</h2>
+          <div class="chips" id="pixelsList"></div>
+        </div>
+        <div class="card" id="productCard">
+          <h2 class="card-title">Product JSON-LD Schema</h2>
+          <div class="kv-list" id="productDetails"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">SEO &amp; Trust Signals</h2>
+          <div class="kv-list" id="seoDetails"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Public Contacts &amp; Socials</h2>
+          <div class="kv-list" id="contactsDetails"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-leaks">
+        <div class="card">
+          <h2 class="card-title">Detected Revenue Leaks</h2>
+          <div class="leaks-list" id="leaksList"></div>
+        </div>
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">Client Audit Brief</h2>
+            <div class="lang-toggle">
+              <button class="mini-btn active" id="langEnBtn">EN</button>
+              <button class="mini-btn" id="langArBtn">AR</button>
+            </div>
+          </div>
+          <textarea id="briefOutput" class="brief-box" readonly></textarea>
+          <button id="copyBriefBtn" class="secondary-btn">Copy Pitch Brief</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-leads">
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">Saved Leads (<span id="leadsCount">0</span>)</h2>
+            <button id="clearLeadsBtn" class="mini-danger-btn">Clear</button>
+          </div>
+          <div class="export-row">
+            <button id="exportCsvBtn" class="secondary-btn">Export CSV (Pro)</button>
+            <button id="exportJsonBtn" class="secondary-btn">Export JSON (Pro)</button>
+          </div>
+          <div class="leads-list" id="leadsList"></div>
+        </div>
+
+        <div class="card pro-card">
+          <h2 class="card-title">Unlock StorePulse Pro</h2>
+          <p class="muted">Unlimited saved leads, 1-click CSV &amp; JSON export, and full EN/AR client pitch brief copy — 100% offline license check.</p>
+          <div class="license-row">
+            <input type="text" id="proKeyInput" placeholder="SP-PRO-XXXX-XXXX-XXXX" class="text-input" />
+            <button id="activateProBtn" class="primary-btn">Activate</button>
+          </div>
+          <p class="status-msg" id="proStatus"></p>
+          <div class="links-row">
+            <a href="https://hanyosef.gumroad.com/l/storepulse-radar" target="_blank" rel="noopener noreferrer" class="link-pill">Get Pro Key</a>
+            <a href="https://apify.com/elgeheni/apify-ecommerce-tech-payment-detector" target="_blank" rel="noopener noreferrer" class="link-pill">Bulk 500+ URLs (Apify)</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
