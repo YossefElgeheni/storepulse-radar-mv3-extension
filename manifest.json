@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "StorePulse Radar — Tech, BNPL & Conversion Auditor",
+  "name": "StorePulse Radar — Tech & BNPL Auditor",
   "short_name": "StorePulse Radar",
   "version": "1.0.0",
   "description": "1-click local audit for Salla, Zid, EasyOrders, Shopify & WooCommerce. Detects payment/BNPL gateways, pixels, product schema & revenue leaks.",
