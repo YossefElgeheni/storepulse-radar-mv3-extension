@@ -304,7 +304,8 @@ function drawBanner(width, height, isCover) {
 for (const sz of [16, 32, 48, 128]) {
     fs.writeFileSync(path.join(ICONS_DIR, `icon${sz}.png`), renderRadarIcon(sz));
 }
+fs.writeFileSync(path.join(ASSETS_DIR, 'logo_300x300.png'), renderRadarIcon(300));
 fs.writeFileSync(path.join(ASSETS_DIR, 'promo_tile_440x280.png'), drawBanner(440, 280, false));
 fs.writeFileSync(path.join(ASSETS_DIR, 'cover_1280x720.png'), drawBanner(1280, 720, true));
 
-console.log('ASSETS_OK: Generated icon16/32/48/128 + promo_tile_440x280 + cover_1280x720');
+console.log('ASSETS_OK: Generated icon16/32/48/128 + logo_300x300 + promo_tile_440x280 + cover_1280x720');
